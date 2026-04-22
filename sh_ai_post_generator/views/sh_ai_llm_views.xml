@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sh_ai_llm_view_list_inherit_social" model="ir.ui.view">
+        <field name="name">sh.ai.llm.list.inherit.social</field>
+        <field name="model">sh.ai.llm</field>
+        <field name="inherit_id" ref="sh_ai_base.sh_ai_llm_view_list" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='is_default']" position="before">
+                <field name="sh_is_image_model" optional="show" />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="sh_ai_llm_view_form_inherit_social" model="ir.ui.view">
+        <field name="name">sh.ai.llm.form.inherit.social</field>
+        <field name="model">sh.ai.llm</field>
+        <field name="inherit_id" ref="sh_ai_base.sh_ai_llm_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='is_default']" position="after">
+                <field name="sh_is_image_model" widget="boolean_toggle" />
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page name="social_media_prompts" string="Social Media Prompts">
+                    <group>
+                        <field name="sh_social_caption_prompt" widget="text"
+                            invisible="sh_is_image_model"
+                            required="not sh_is_image_model"
+                            placeholder="Define the brand voice and personality (e.g. You are a high-energy sales expert...)" />
+                        <field name="sh_social_image_prompt" widget="text"
+                            invisible="not sh_is_image_model"
+                            required="sh_is_image_model"
+                            placeholder="Describe the art style and camera angles (e.g. Create a cinematic photo with soft bokeh...)" />
+
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

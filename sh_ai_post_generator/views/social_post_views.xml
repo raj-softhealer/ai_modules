@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="social_post_view_form_inherit_sh" model="ir.ui.view">
+        <field name="name">social.post.form.inherit.sh</field>
+        <field name="model">social.post</field>
+        <field name="inherit_id" ref="social.social_post_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='company_id']" position="after">
+                <field name="sh_ai_generator_id" domain="[('state','=','finalized')]" options="{'no_create': True}" placeholder="Select generated content..."/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

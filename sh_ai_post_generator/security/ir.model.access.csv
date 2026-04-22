@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sh_social_tone,sh.social.tone,model_sh_social_tone,sh_ai_base.group_sh_ai_user,1,1,1,1
+access_sh_ai_post_generator_user,sh.ai.post.generator,model_sh_ai_post_generator,sh_ai_base.group_sh_ai_user,1,1,1,0
+access_sh_ai_post_generator_manager,sh.ai.post.generator,model_sh_ai_post_generator,sh_ai_base.group_sh_ai_manager,1,1,1,1

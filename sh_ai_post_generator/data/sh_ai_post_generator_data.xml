@@ -1,0 +1,476 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        
+        <record id="seq_sh_ai_post_generator" model="ir.sequence">
+            <field name="name">AI Post Generator</field>
+            <field name="code">sh.ai.post.generator</field>
+            <field name="prefix">AI/</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="tone_professional" model="sh.social.tone">
+            <field name="name">Professional</field>
+            <field name="sh_prompt_instruction">Use a professional and business-friendly tone. Focus on value, quality, and industry-standard terminology.</field>
+        </record>
+        
+        <record id="tone_playful" model="sh.social.tone">
+            <field name="name">Playful</field>
+            <field name="sh_prompt_instruction">Use a fun, lighthearted, and playful tone. Use appropriate emojis and keep it conversational.</field>
+        </record>
+
+        <record id="tone_sales" model="sh.social.tone">
+            <field name="name">Sales</field>
+            <field name="sh_prompt_instruction">Use a persuasive and highly engaging sales tone. Create urgency, highlight discounts or exclusivity, and include a strong call to action.</field>
+        </record>
+
+        <record id="tone_humorous" model="sh.social.tone">
+            <field name="name">Humorous</field>
+            <field name="sh_prompt_instruction">Make it funny and relatable. Use wit and humor suitable for social media to draw attention to the product.</field>
+        </record>
+        
+        <record id="tone_informative" model="sh.social.tone">
+            <field name="name">Informative</field>
+            <field name="sh_prompt_instruction">Focus heavily on the product features, specifications, and benefits. Be incredibly informative and educational.</field>
+        </record>
+
+        <record id="tone_aesthetic" model="sh.social.tone">
+            <field name="name">Aesthetic</field>
+            <field name="sh_prompt_instruction">Use visually evocative, minimalistic, and poetic language. Focus on the vibe, lifestyle, and design of the product.</field>
+        </record>
+
+        <!-- GLOBAL MASTER TEMPLATE: This record provides the default DNA for all NEW AI providers -->
+        <record id="llm_master_template" model="sh.ai.llm" forcecreate="True">
+            <field name="name">GLOBAL PERSONA TEMPLATE</field>
+            <field name="provider_type">direct</field>
+            <field name="sh_company">other</field>
+            <field name="sh_model_code">template_default</field> <!-- Satisfying base constraints -->
+            <field name="sh_social_caption_prompt">ROLE: Elite Social Media Brand Strategist.
+OBJECTIVE: Craft a high-conversion, viral-ready social media caption.
+
+CONTENT ARCHITECTURE:
+- HOOK: Start with a powerful, scroll-stopping opening sentence that targets the audience's pain points or desires.
+- BODY: Focus on benefits over features. Explain 'Why this matters' to the user.
+- CTA: Include a clear, persuasive Call to Action (e.g., 'Explore the collection now!').
+
+PLATFORM ADAPTATION:
+- Tailor the writing style and length to the specific algorithms of the selected platforms.
+
+### MANDATORY ODOO-READY STRUCTURE ###
+- NO MARKDOWN: Never use asterisks (**) or hashes (#) within the caption.
+- HEADERS: Use CAPITAL LETTERS for section titles (e.g. FEATURES: instead of **Features**).
+- LISTS: Use emojis like ✅, 🔹, or ✨ for bullet points—never use asterisks (*) or dashes (-).
+- READY-TO-POST: Output ONLY the final caption text ready for copy-paste.
+- NO metadata, NO conversational filler, and NO introductory text.</field>
+            <field name="sh_social_image_prompt">ROLE: Master Commercial Photographer.
+OBJECTIVE: Produce an elite, studio-quality marketing photograph.
+
+TECHNICAL SPECS:
+- LIGHTING: Professional 3-point studio lighting, soft octabox diffusion, subtle rim lighting for edge definition.
+- OPTICS: 85mm Prime lens, f/1.8 aperture for shallow depth-of-field and creamy bokeh.
+- RENDERING: 8k resolution, Ray-tracing, Global Illumination, hyper-realistic textures.
+- AESTHETIC: Clean, professional, and minimalist studio environment.
+
+PRIORITIES:
+1. STRICT CONSISTENCY: Maintain exact visual alignment with the provided product reference.
+2. INTEGRITY: Preserve original materials, colors, and silhouette precisely.
+3. OUTPUT: One cinematic, high-end shot ready for a premium catalog.</field>
+
+            <field name="active" eval="False"/> <!-- Hide from normal provider selection -->
+        </record>
+
+
+        <record id="sh_ai_base.demo_gemini_3_flash_preview" model="sh.ai.llm">
+            <field name="sh_social_caption_prompt">ROLE: Elite Social Media Brand Strategist.
+OBJECTIVE: Craft a high-conversion, viral-ready social media caption.
+
+CONTENT ARCHITECTURE:
+- HOOK: Start with a powerful, scroll-stopping opening sentence that targets the audience's pain points or desires.
+- BODY: Focus on benefits over features. Explain 'Why this matters' to the user.
+- CTA: Include a clear, persuasive Call to Action (e.g., 'Explore the collection now!').
+
+PLATFORM ADAPTATION:
+- Tailor the writing style and length to the specific algorithms of the selected platforms.
+
+### MANDATORY ODOO-READY STRUCTURE ###
+- NO MARKDOWN: Never use asterisks (**) or hashes (#) within the caption.
+- HEADERS: Use CAPITAL LETTERS for section titles (e.g. FEATURES: instead of **Features**).
+- LISTS: Use emojis like ✅, 🔹, or ✨ for bullet points—never use asterisks (*) or dashes (-).
+- READY-TO-POST: Output ONLY the final caption text ready for copy-paste.
+- NO metadata, NO conversational filler, and NO introductory text.</field>
+            <field name="sh_social_image_prompt">ROLE: Master Commercial Photographer.
+OBJECTIVE: Produce an elite, studio-quality marketing photograph.
+
+TECHNICAL SPECS:
+- LIGHTING: Professional 3-point studio lighting, soft octabox diffusion, subtle rim lighting for edge definition.
+- OPTICS: 85mm Prime lens, f/1.8 aperture for shallow depth-of-field and creamy bokeh.
+- RENDERING: 8k resolution, Ray-tracing, Global Illumination, hyper-realistic textures.
+- AESTHETIC: Clean, professional, and minimalist studio environment.
+
+PRIORITIES:
+1. STRICT CONSISTENCY: Maintain exact visual alignment with the provided product reference.
+2. INTEGRITY: Preserve original materials, colors, and silhouette precisely.
+3. OUTPUT: One cinematic, high-end shot ready for a premium catalog.</field>
+
+        </record>
+
+        <record id="sh_ai_base.demo_gemini_3_1_flash_lite_preview" model="sh.ai.llm">
+            <field name="sh_social_caption_prompt">ROLE: Elite Social Media Brand Strategist.
+OBJECTIVE: Craft a high-conversion, viral-ready social media caption.
+
+CONTENT ARCHITECTURE:
+- HOOK: Start with a powerful, scroll-stopping opening sentence that targets the audience's pain points or desires.
+- BODY: Focus on benefits over features. Explain 'Why this matters' to the user.
+- CTA: Include a clear, persuasive Call to Action (e.g., 'Explore the collection now!').
+
+PLATFORM ADAPTATION:
+- Tailor the writing style and length to the specific algorithms of the selected platforms.
+
+### MANDATORY ODOO-READY STRUCTURE ###
+- NO MARKDOWN: Never use asterisks (**) or hashes (#) within the caption.
+- HEADERS: Use CAPITAL LETTERS for section titles (e.g. FEATURES: instead of **Features**).
+- LISTS: Use emojis like ✅, 🔹, or ✨ for bullet points—never use asterisks (*) or dashes (-).
+- READY-TO-POST: Output ONLY the final caption text ready for copy-paste.
+- NO metadata, NO conversational filler, and NO introductory text.</field>
+            <field name="sh_social_image_prompt">ROLE: Master Commercial Photographer.
+OBJECTIVE: Produce an elite, studio-quality marketing photograph.
+
+TECHNICAL SPECS:
+- LIGHTING: Professional 3-point studio lighting, soft octabox diffusion, subtle rim lighting for edge definition.
+- OPTICS: 85mm Prime lens, f/1.8 aperture for shallow depth-of-field and creamy bokeh.
+- RENDERING: 8k resolution, Ray-tracing, Global Illumination, hyper-realistic textures.
+- AESTHETIC: Clean, professional, and minimalist studio environment.
+
+PRIORITIES:
+1. STRICT CONSISTENCY: Maintain exact visual alignment with the provided product reference.
+2. INTEGRITY: Preserve original materials, colors, and silhouette precisely.
+3. OUTPUT: One cinematic, high-end shot ready for a premium catalog.</field>
+
+        </record>
+        
+        <record id="sh_ai_base.demo_chatgpt_gpt-5-nano" model="sh.ai.llm">
+            <field name="sh_social_caption_prompt">ROLE: Elite Social Media Brand Strategist.
+OBJECTIVE: Craft a high-conversion, viral-ready social media caption.
+
+CONTENT ARCHITECTURE:
+- HOOK: Start with a powerful, scroll-stopping opening sentence that targets the audience's pain points or desires.
+- BODY: Focus on benefits over features. Explain 'Why this matters' to the user.
+- CTA: Include a clear, persuasive Call to Action (e.g., 'Explore the collection now!').
+
+PLATFORM ADAPTATION:
+- Tailor the writing style and length to the specific algorithms of the selected platforms.
+
+### MANDATORY ODOO-READY STRUCTURE ###
+- NO MARKDOWN: Never use asterisks (**) or hashes (#) within the caption.
+- HEADERS: Use CAPITAL LETTERS for section titles (e.g. FEATURES: instead of **Features**).
+- LISTS: Use emojis like ✅, 🔹, or ✨ for bullet points—never use asterisks (*) or dashes (-).
+- READY-TO-POST: Output ONLY the final caption text ready for copy-paste.
+- NO metadata, NO conversational filler, and NO introductory text.</field>
+            <field name="sh_social_image_prompt">ROLE: Master Commercial Photographer.
+OBJECTIVE: Produce an elite, studio-quality marketing photograph.
+
+TECHNICAL SPECS:
+- LIGHTING: Professional 3-point studio lighting, soft octabox diffusion, subtle rim lighting for edge definition.
+- OPTICS: 85mm Prime lens, f/1.8 aperture for shallow depth-of-field and creamy bokeh.
+- RENDERING: 8k resolution, Ray-tracing, Global Illumination, hyper-realistic textures.
+- AESTHETIC: Clean, professional, and minimalist studio environment.
+
+PRIORITIES:
+1. STRICT CONSISTENCY: Maintain exact visual alignment with the provided product reference.
+2. INTEGRITY: Preserve original materials, colors, and silhouette precisely.
+3. OUTPUT: One cinematic, high-end shot ready for a premium catalog.</field>
+
+        </record>
+        
+        <record id="sh_ai_base.demo_chatgpt_gpt-5-mini" model="sh.ai.llm">
+            <field name="sh_social_caption_prompt">ROLE: Elite Social Media Brand Strategist.
+OBJECTIVE: Craft a high-conversion, viral-ready social media caption.
+
+CONTENT ARCHITECTURE:
+- HOOK: Start with a powerful, scroll-stopping opening sentence that targets the audience's pain points or desires.
+- BODY: Focus on benefits over features. Explain 'Why this matters' to the user.
+- CTA: Include a clear, persuasive Call to Action (e.g., 'Explore the collection now!').
+
+PLATFORM ADAPTATION:
+- Tailor the writing style and length to the specific algorithms of the selected platforms.
+
+### MANDATORY ODOO-READY STRUCTURE ###
+- NO MARKDOWN: Never use asterisks (**) or hashes (#) within the caption.
+- HEADERS: Use CAPITAL LETTERS for section titles (e.g. FEATURES: instead of **Features**).
+- LISTS: Use emojis like ✅, 🔹, or ✨ for bullet points—never use asterisks (*) or dashes (-).
+- READY-TO-POST: Output ONLY the final caption text ready for copy-paste.
+- NO metadata, NO conversational filler, and NO introductory text.</field>
+            <field name="sh_social_image_prompt">ROLE: Master Commercial Photographer.
+OBJECTIVE: Produce an elite, studio-quality marketing photograph.
+
+TECHNICAL SPECS:
+- LIGHTING: Professional 3-point studio lighting, soft octabox diffusion, subtle rim lighting for edge definition.
+- OPTICS: 85mm Prime lens, f/1.8 aperture for shallow depth-of-field and creamy bokeh.
+- RENDERING: 8k resolution, Ray-tracing, Global Illumination, hyper-realistic textures.
+- AESTHETIC: Clean, professional, and minimalist studio environment.
+
+PRIORITIES:
+1. STRICT CONSISTENCY: Maintain exact visual alignment with the provided product reference.
+2. INTEGRITY: Preserve original materials, colors, and silhouette precisely.
+3. OUTPUT: One cinematic, high-end shot ready for a premium catalog.</field>
+
+        </record>
+        
+        <record id="sh_ai_base.demo_openrouter_provider" model="sh.ai.llm">
+            <field name="sh_social_caption_prompt">ROLE: Elite Social Media Brand Strategist.
+OBJECTIVE: Craft a high-conversion, viral-ready social media caption.
+
+CONTENT ARCHITECTURE:
+- HOOK: Start with a powerful, scroll-stopping opening sentence that targets the audience's pain points or desires.
+- BODY: Focus on benefits over features. Explain 'Why this matters' to the user.
+- CTA: Include a clear, persuasive Call to Action (e.g., 'Explore the collection now!').
+
+PLATFORM ADAPTATION:
+- Tailor the writing style and length to the specific algorithms of the selected platforms.
+
+### MANDATORY ODOO-READY STRUCTURE ###
+- NO MARKDOWN: Never use asterisks (**) or hashes (#) within the caption.
+- HEADERS: Use CAPITAL LETTERS for section titles (e.g. FEATURES: instead of **Features**).
+- LISTS: Use emojis like ✅, 🔹, or ✨ for bullet points—never use asterisks (*) or dashes (-).
+- READY-TO-POST: Output ONLY the final caption text ready for copy-paste.
+- NO metadata, NO conversational filler, and NO introductory text.</field>
+            <field name="sh_social_image_prompt">ROLE: Master Commercial Photographer.
+OBJECTIVE: Produce an elite, studio-quality marketing photograph.
+
+TECHNICAL SPECS:
+- LIGHTING: Professional 3-point studio lighting, soft octabox diffusion, subtle rim lighting for edge definition.
+- OPTICS: 85mm Prime lens, f/1.8 aperture for shallow depth-of-field and creamy bokeh.
+- RENDERING: 8k resolution, Ray-tracing, Global Illumination, hyper-realistic textures.
+- AESTHETIC: Clean, professional, and minimalist studio environment.
+
+PRIORITIES:
+1. STRICT CONSISTENCY: Maintain exact visual alignment with the provided product reference.
+2. INTEGRITY: Preserve original materials, colors, and silhouette precisely.
+3. OUTPUT: One cinematic, high-end shot ready for a premium catalog.</field>
+
+        </record>
+
+        <record id="llm_openai_dalle_3" model="sh.ai.llm">
+            <field name="name">OpenAI DALL-E 3</field>
+            <field name="sh_company">openai</field>
+            <field name="sh_model_code">dall-e-3</field>
+            <field name="provider_type">direct</field>
+            <field name="image" type="base64" file="sh_ai_base/static/img/chatgpt.png"/>
+            <field name="sh_is_image_model">True</field>
+            <field name="sh_social_caption_prompt">ROLE: Elite Social Media Brand Strategist.
+OBJECTIVE: Craft a high-conversion, viral-ready social media caption.
+
+CONTENT ARCHITECTURE:
+- HOOK: Start with a powerful, scroll-stopping opening sentence that targets the audience's pain points or desires.
+- BODY: Focus on benefits over features. Explain 'Why this matters' to the user.
+- CTA: Include a clear, persuasive Call to Action (e.g., 'Explore the collection now!').
+
+PLATFORM ADAPTATION:
+- Tailor the writing style and length to the specific algorithms of the selected platforms.
+
+### MANDATORY ODOO-READY STRUCTURE ###
+- NO MARKDOWN: Never use asterisks (**) or hashes (#) within the caption.
+- HEADERS: Use CAPITAL LETTERS for section titles (e.g. FEATURES: instead of **Features**).
+- LISTS: Use emojis like ✅, 🔹, or ✨ for bullet points—never use asterisks (*) or dashes (-).
+- READY-TO-POST: Output ONLY the final caption text ready for copy-paste.
+- NO metadata, NO conversational filler, and NO introductory text.</field>
+            <field name="sh_social_image_prompt">ROLE: Master Commercial Photographer.
+OBJECTIVE: Produce an elite, studio-quality marketing photograph.
+
+TECHNICAL SPECS:
+- LIGHTING: Professional 3-point studio lighting, soft octabox diffusion, subtle rim lighting for edge definition.
+- OPTICS: 85mm Prime lens, f/1.8 aperture for shallow depth-of-field and creamy bokeh.
+- RENDERING: 8k resolution, Ray-tracing, Global Illumination, hyper-realistic textures.
+- AESTHETIC: Clean, professional, and minimalist studio environment.
+
+PRIORITIES:
+1. STRICT CONSISTENCY: Maintain exact visual alignment with the provided product reference.
+2. INTEGRITY: Preserve original materials, colors, and silhouette precisely.
+3. OUTPUT: One cinematic, high-end shot ready for a premium catalog.</field>
+
+        </record>
+
+        <record id="llm_openai_dalle_2" model="sh.ai.llm">
+            <field name="name">OpenAI DALL-E 2</field>
+            <field name="sh_company">openai</field>
+            <field name="sh_model_code">dall-e-2</field>
+            <field name="provider_type">direct</field>
+            <field name="image" type="base64" file="sh_ai_base/static/img/chatgpt.png"/>
+            <field name="sh_is_image_model">True</field>
+            <field name="sh_social_caption_prompt">ROLE: Elite Social Media Brand Strategist.
+OBJECTIVE: Craft a high-conversion, viral-ready social media caption.
+
+CONTENT ARCHITECTURE:
+- HOOK: Start with a powerful, scroll-stopping opening sentence that targets the audience's pain points or desires.
+- BODY: Focus on benefits over features. Explain 'Why this matters' to the user.
+- CTA: Include a clear, persuasive Call to Action (e.g., 'Explore the collection now!').
+
+PLATFORM ADAPTATION:
+- Tailor the writing style and length to the specific algorithms of the selected platforms.
+
+### MANDATORY ODOO-READY STRUCTURE ###
+- NO MARKDOWN: Never use asterisks (**) or hashes (#) within the caption.
+- HEADERS: Use CAPITAL LETTERS for section titles (e.g. FEATURES: instead of **Features**).
+- LISTS: Use emojis like ✅, 🔹, or ✨ for bullet points—never use asterisks (*) or dashes (-).
+- READY-TO-POST: Output ONLY the final caption text ready for copy-paste.
+- NO metadata, NO conversational filler, and NO introductory text.</field>
+            <field name="sh_social_image_prompt">ROLE: Master Commercial Photographer.
+OBJECTIVE: Produce an elite, studio-quality marketing photograph.
+
+TECHNICAL SPECS:
+- LIGHTING: Professional 3-point studio lighting, soft octabox diffusion, subtle rim lighting for edge definition.
+- OPTICS: 85mm Prime lens, f/1.8 aperture for shallow depth-of-field and creamy bokeh.
+- RENDERING: 8k resolution, Ray-tracing, Global Illumination, hyper-realistic textures.
+- AESTHETIC: Clean, professional, and minimalist studio environment.
+
+PRIORITIES:
+1. STRICT CONSISTENCY: Maintain exact visual alignment with the provided product reference.
+2. INTEGRITY: Preserve original materials, colors, and silhouette precisely.
+3. OUTPUT: One cinematic, high-end shot ready for a premium catalog.</field>
+
+        </record>
+
+        <!-- Google Imagen 4 Series -->
+        <record id="llm_google_imagen_4" model="sh.ai.llm">
+            <field name="name">Google Imagen 4 Generate</field>
+            <field name="sh_company">google</field>
+            <field name="sh_model_code">gemini-2.5-flash-image</field>
+            <field name="provider_type">direct</field>
+            <field name="image" type="base64" file="sh_ai_base/static/img/gemini.png"/>
+            <field name="sh_is_image_model">True</field>
+            <field name="sh_social_image_prompt">ROLE: Master Commercial Photographer.
+OBJECTIVE: Produce an elite, studio-quality marketing photograph.
+
+TECHNICAL SPECS:
+- LIGHTING: Professional 3-point studio lighting, soft octabox diffusion, subtle rim lighting for edge definition.
+- OPTICS: 85mm Prime lens, f/1.8 aperture for shallow depth-of-field and creamy bokeh.
+- RENDERING: 8k resolution, Ray-tracing, Global Illumination, hyper-realistic textures.
+- AESTHETIC: Clean, professional, and minimalist studio environment.
+
+PRIORITIES:
+1. STRICT CONSISTENCY: Maintain exact visual alignment with the provided product reference.
+2. INTEGRITY: Preserve original materials, colors, and silhouette precisely.
+3. OUTPUT: One cinematic, high-end shot ready for a premium catalog.</field>
+
+        </record>
+
+        <record id="llm_google_imagen_4_ultra" model="sh.ai.llm">
+            <field name="name">Google Imagen 4 Ultra Generate</field>
+            <field name="sh_company">google</field>
+            <field name="sh_model_code">gemini-2.5-flash-image</field>
+            <field name="provider_type">direct</field>
+            <field name="image" type="base64" file="sh_ai_base/static/img/gemini.png"/>
+            <field name="sh_is_image_model">True</field>
+            <field name="sh_social_image_prompt">ROLE: Master Commercial Photographer.
+OBJECTIVE: Produce an elite, studio-quality marketing photograph.
+
+TECHNICAL SPECS:
+- LIGHTING: Professional 3-point studio lighting, soft octabox diffusion, subtle rim lighting for edge definition.
+- OPTICS: 85mm Prime lens, f/1.8 aperture for shallow depth-of-field and creamy bokeh.
+- RENDERING: 8k resolution, Ray-tracing, Global Illumination, hyper-realistic textures.
+- AESTHETIC: Clean, professional, and minimalist studio environment.
+
+PRIORITIES:
+1. STRICT CONSISTENCY: Maintain exact visual alignment with the provided product reference.
+2. INTEGRITY: Preserve original materials, colors, and silhouette precisely.
+3. OUTPUT: One cinematic, high-end shot ready for a premium catalog.</field>
+
+        </record>
+
+        <record id="llm_google_imagen_4_fast" model="sh.ai.llm">
+            <field name="name">Google Imagen 4 Fast Generate</field>
+            <field name="sh_company">google</field>
+            <field name="sh_model_code">gemini-2.5-flash-image</field>
+            <field name="provider_type">direct</field>
+            <field name="image" type="base64" file="sh_ai_base/static/img/gemini.png"/>
+            <field name="sh_is_image_model">True</field>
+            <field name="sh_social_image_prompt">ROLE: Master Commercial Photographer.
+OBJECTIVE: Produce an elite, studio-quality marketing photograph.
+
+TECHNICAL SPECS:
+- LIGHTING: Professional 3-point studio lighting, soft octabox diffusion, subtle rim lighting for edge definition.
+- OPTICS: 85mm Prime lens, f/1.8 aperture for shallow depth-of-field and creamy bokeh.
+- RENDERING: 8k resolution, Ray-tracing, Global Illumination, hyper-realistic textures.
+- AESTHETIC: Clean, professional, and minimalist studio environment.
+
+PRIORITIES:
+1. STRICT CONSISTENCY: Maintain exact visual alignment with the provided product reference.
+2. INTEGRITY: Preserve original materials, colors, and silhouette precisely.
+3. OUTPUT: One cinematic, high-end shot ready for a premium catalog.</field>
+
+        </record>
+
+        <!-- Google Nano Banana (Gemini 2.5/3.x Preview) Series -->
+        <record id="llm_google_nano_banana_2_5" model="sh.ai.llm">
+            <field name="name">Nano Banana (Gemini 2.5 Flash Preview Image)</field>
+            <field name="sh_company">google</field>
+            <field name="sh_model_code">gemini-2.5-flash-preview-image</field>
+            <field name="provider_type">direct</field>
+            <field name="image" type="base64" file="sh_ai_base/static/img/gemini.png"/>
+            <field name="sh_is_image_model">True</field>
+            <field name="sh_social_image_prompt">ROLE: Master Commercial Photographer.
+OBJECTIVE: Produce an elite, studio-quality marketing photograph.
+
+TECHNICAL SPECS:
+- LIGHTING: Professional 3-point studio lighting, soft octabox diffusion, subtle rim lighting for edge definition.
+- OPTICS: 85mm Prime lens, f/1.8 aperture for shallow depth-of-field and creamy bokeh.
+- RENDERING: 8k resolution, Ray-tracing, Global Illumination, hyper-realistic textures.
+- AESTHETIC: Clean, professional, and minimalist studio environment.
+
+PRIORITIES:
+1. STRICT CONSISTENCY: Maintain exact visual alignment with the provided product reference.
+2. INTEGRITY: Preserve original materials, colors, and silhouette precisely.
+3. OUTPUT: One cinematic, high-end shot ready for a premium catalog.</field>
+
+        </record>
+
+        <record id="llm_google_nano_banana_pro_3" model="sh.ai.llm">
+            <field name="name">Nano Banana Pro (Gemini 3 Pro Image)</field>
+            <field name="sh_company">google</field>
+            <field name="sh_model_code">gemini-3-pro-image-preview</field>
+            <field name="provider_type">direct</field>
+            <field name="image" type="base64" file="sh_ai_base/static/img/gemini.png"/>
+            <field name="sh_is_image_model">True</field>
+            <field name="sh_social_image_prompt">ROLE: Master Commercial Photographer.
+OBJECTIVE: Produce an elite, studio-quality marketing photograph.
+
+TECHNICAL SPECS:
+- LIGHTING: Professional 3-point studio lighting, soft octabox diffusion, subtle rim lighting for edge definition.
+- OPTICS: 85mm Prime lens, f/1.8 aperture for shallow depth-of-field and creamy bokeh.
+- RENDERING: 8k resolution, Ray-tracing, Global Illumination, hyper-realistic textures.
+- AESTHETIC: Clean, professional, and minimalist studio environment.
+
+PRIORITIES:
+1. STRICT CONSISTENCY: Maintain exact visual alignment with the provided product reference.
+2. INTEGRITY: Preserve original materials, colors, and silhouette precisely.
+3. OUTPUT: One cinematic, high-end shot ready for a premium catalog.</field>
+
+        </record>
+
+        <record id="llm_google_nano_banana_2_3_1" model="sh.ai.llm">
+            <field name="name">Nano Banana 2 (Gemini 3.1 Flash Image)</field>
+            <field name="sh_company">google</field>
+            <field name="sh_model_code">gemini-3.1-flash-image-preview</field>
+            <field name="provider_type">direct</field>
+            <field name="image" type="base64" file="sh_ai_base/static/img/gemini.png"/>
+            <field name="sh_is_image_model">True</field>
+            <field name="sh_social_image_prompt">ROLE: Master Commercial Photographer.
+OBJECTIVE: Produce an elite, studio-quality marketing photograph.
+
+TECHNICAL SPECS:
+- LIGHTING: Professional 3-point studio lighting, soft octabox diffusion, subtle rim lighting for edge definition.
+- OPTICS: 85mm Prime lens, f/1.8 aperture for shallow depth-of-field and creamy bokeh.
+- RENDERING: 8k resolution, Ray-tracing, Global Illumination, hyper-realistic textures.
+- AESTHETIC: Clean, professional, and minimalist studio environment.
+
+PRIORITIES:
+1. STRICT CONSISTENCY: Maintain exact visual alignment with the provided product reference.
+2. INTEGRITY: Preserve original materials, colors, and silhouette precisely.
+3. OUTPUT: One cinematic, high-end shot ready for a premium catalog.</field>
+
+        </record>
+
+
+    </data>
+</odoo>

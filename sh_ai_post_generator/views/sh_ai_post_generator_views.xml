@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sh_ai_post_generator_view_tree" model="ir.ui.view">
+        <field name="name">sh.ai.post.generator.tree</field>
+        <field name="model">sh.ai.post.generator</field>
+        <field name="arch" type="xml">
+            <list string="Generated Posts">
+                <field name="name" />
+                <field name="sh_product_id" />
+                <!-- <field name="sh_platform_id"/> -->
+                <field name="sh_tone_id" />
+                <field name="create_date" />
+                <field name="state" widget="badge" decoration-info="state == 'draft'"
+                    decoration-warning="state == 'in_review'"
+                    decoration-success="state == 'finalized'" />
+            </list>
+        </field>
+    </record>
+
+    <record id="sh_ai_post_generator_view_form" model="ir.ui.view">
+        <field name="name">sh.ai.post.generator.form</field>
+        <field name="model">sh.ai.post.generator</field>
+        <field name="arch" type="xml">
+            <form string="AI Post Generator">
+                <header>
+                    <button name="action_generate_description" type="object"
+                        string="Generate Content" class="oe_highlight"
+                        invisible="sh_content_type == 'only_image' or state == 'finalized'"
+                        active_step="state == 'draft'" />
+                    <button name="action_generate_image" type="object" string="Generate Image"
+                        class="oe_highlight"
+                        invisible="sh_content_type == 'only_content' or state == 'finalized'"
+                        active_step="state == 'draft'" />
+
+                    <button name="action_finalize" type="object" string="Finalize Post"
+                        class="oe_highlight" invisible="state != 'in_review'" />
+                    <button name="action_set_to_draft" type="object" string="Reset to Preparation"
+                        class="btn-secondary" invisible="state == 'draft'" />
+
+                    <field name="state" widget="statusbar"
+                        statusbar_visible="draft,in_review,finalized" />
+                </header>
+                <div class="alert alert-warning" role="alert"
+                    invisible="not sh_resolution_warning or not sh_direct_model_id">
+                    <field name="sh_resolution_warning" class="fw-bold" />
+                </div>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_ai_logs" type="object" class="oe_stat_button"
+                            icon="fa-terminal"
+                            invisible="sh_error_log_count == 0">
+                            <div class="o_stat_info">
+                                <span class="o_stat_value"><field name="sh_error_log_count" invisible="1"/></span>
+                                <span class="o_stat_text">Error Logs</span>
+                            </div>
+                        </button>
+                    </div>
+
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" />
+                        </h1>
+                    </div>
+
+                    <!-- 1. Post Strategy -->
+                    <group>
+                        <group>
+                            <field name="sh_post_type" required="1" readonly="state == 'finalized'"
+                                options="{'horizontal': true}" />
+                            <field name="sh_content_type" required="1"
+                                readonly="state == 'finalized'" />
+                        </group>
+                        <group>
+                            <field name="sh_tone_id"
+                                required="sh_content_type != 'only_image'"
+                                invisible="sh_content_type == 'only_image'"
+                                readonly="state == 'finalized'"
+                                options="{'no_create': True, 'no_open': True}" />
+                            <field name="sh_social_media_ids"
+                                widget="many2many_tags"
+                                options="{'no_create': True}"
+                                readonly="state == 'finalized'"
+                                string="Post to Platforms" />
+                            <field name="company_id" invisible="1" />
+                        </group>
+                    </group>
+
+                    <!-- 2. AI Selection (Flat structure limits ghost boxes) -->
+                    <group string="AI Setup">
+                        <group invisible="sh_content_type == 'only_image'">
+                            <field name="sh_llm_id"
+                                domain="[('sh_is_image_model', '=', False)]"
+                                required="sh_content_type != 'only_image'"
+                                readonly="state == 'finalized'"
+                                options="{'no_create': True, 'no_open': True}" />
+
+
+                        </group>
+                        <group invisible="sh_content_type == 'only_content'">
+                            <field name="sh_provider_type" widget="radio"
+                                options="{'horizontal': true}" readonly="state == 'finalized'" />
+
+                            <field name="sh_direct_model_id"
+                                invisible="sh_provider_type != 'direct'"
+                                required="sh_provider_type == 'direct' and sh_content_type != 'only_content'"
+                                options="{'no_create': True, 'no_open': True}"
+                                readonly="state == 'finalized'" />
+
+                            <field name="sh_openrouter_model_id"
+                                invisible="sh_provider_type != 'openrouter'"
+                                required="sh_provider_type == 'openrouter'"
+                                readonly="state == 'finalized'"
+                                options="{'no_create': True, 'no_open': True}" />
+
+                            <field name="sh_image_size"
+                                invisible="sh_content_type == 'only_content'"
+                                readonly="state == 'finalized'" />
+
+
+                        </group>
+                    </group>
+
+                    <!-- 3. Prompts & Context (Full width) -->
+                    <group string="Content Instructions">
+                        <field name="sh_caption_prompt"
+                            invisible="sh_post_type != 'normal' or sh_content_type == 'only_image'"
+                            required="sh_post_type == 'normal' and sh_content_type != 'only_image'"
+                            readonly="state == 'finalized'" />
+                        <field name="sh_image_prompt"
+                            invisible="sh_post_type != 'normal' or sh_content_type == 'only_content'"
+                            required="sh_post_type == 'normal' and sh_content_type != 'only_content'"
+                            readonly="state == 'finalized'" />
+                        <field name="sh_product_attributes"
+                            invisible="sh_post_type == 'normal'"
+                            placeholder="Enter custom attributes or bullet points here..."
+                            readonly="state == 'finalized'" />
+                    </group>
+
+                    <!-- 4. Product Context Alignment -->
+                    <group invisible="sh_post_type == 'normal'">
+                        <group>
+                            <field name="sh_product_id" invisible="sh_post_type == 'normal'"
+                                required="sh_post_type == 'product_service'"
+                                readonly="state == 'finalized'" />
+                            <field name="sh_product_category" />
+                            <field name="sh_product_price" />
+                            <field name="sh_product_description" />
+                        </group>
+                        <group>
+                            <field name="sh_product_img" widget="image" nolabel="1"
+                                options="{'size': [200, 200]}" invisible="not sh_product_img"/>
+                        </group>
+                    </group>
+
+                    <!-- 5. Media & References -->
+                    <group>
+                        <group>
+                            <field name="sh_reference_image_ids" widget="many2many_binary"
+                                invisible="sh_post_type != 'normal' or sh_content_type == 'only_content'"
+                                readonly="state == 'finalized'" />
+                        </group>
+                        <group invisible="1">
+                             <field name="sh_company_logo" invisible="1" />
+                        </group>
+                    </group>
+
+                    <!-- 5. Notebook strictly for Output -->
+                    <notebook>
+                        <page name="generated_content" string="Generated Output"
+                            autofocus="autofocus">
+                            <group>
+                                <field name="sh_generated_caption" widget="text"
+                                    readonly="state == 'finalized'" />
+                                <field name="sh_generated_image_ids" widget="many2many_binary"
+                                    invisible="sh_content_type == 'only_content'"
+                                    readonly="state == 'finalized'" />
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_sh_ai_post_generator" model="ir.actions.act_window">
+        <field name="name">AI Post Generator</field>
+        <field name="res_model">sh.ai.post.generator</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_sh_ai_post_generator" name="Generated Posts"
+        parent="social.menu_social_global" action="action_sh_ai_post_generator" sequence="26" />
+
+    <menuitem id="menu_sh_ai_config_root" name="AI Configuration"
+        parent="social.menu_social_configuration" sequence="999" />
+
+    <menuitem id="menu_sh_social_tone" name="Social Tones" parent="menu_sh_ai_config_root"
+        action="action_sh_social_tone" sequence="10" />
+
+    <menuitem id="menu_sh_ai_provider" name="AI Providers" parent="menu_sh_ai_config_root"
+        action="sh_ai_base.action_sh_ai_llm" sequence="20" />
+
+</odoo>
